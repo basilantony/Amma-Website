@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beautiful Memories - Happy Birthday Mom</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        .page-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            color: #666;
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Gallery Grid */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            aspect-ratio: 4/5;
+            cursor: pointer;
+            transform: translateY(30px);
+            opacity: 0;
+            transition: transform 0.6s ease, opacity 0.6s ease;
+        }
+
+        .gallery-item.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease, filter 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+            filter: brightness(0.8);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            padding: 2rem 1.5rem 1.5rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            transition: bottom 0.4s ease;
+            text-align: center;
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            bottom: 0;
+        }
+
+        @media (max-width: 768px) {
+            .gallery { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+            .page-header h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">Mom's Special Day</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="timeline.html">Life Journey</a>
+            <a href="memories.html" class="active">Memories</a>
+            <a href="wishes.html">Wishes</a>
+            <a href="message.html">Letter</a>
+        </div>
+    </nav>
+
+    <main class="container section">
+        <div class="page-header">
+            <h1>Our Beautiful Moments</h1>
+            <p>A collection of smiles, laughter, and unbreakable bonds. Replace these placeholder images with your own favorite photos!</p>
+        </div>
+
+        <div class="gallery">
+            <div class="gallery-item reveal" style="transition-delay: 0.1s;">
+                <img src="1.jpeg" alt="Beautiful Mom">
+                <div class="gallery-caption">Your Beautiful Smile</div>
+            </div>
+            
+            <div class="gallery-item reveal" style="transition-delay: 0.2s;">
+                <img src="2.jpeg" alt="Memories">
+                <div class="gallery-caption">Great Memories</div>
+            </div>
+            
+            <div class="gallery-item reveal" style="transition-delay: 0.3s;">
+                <img src="3.jpeg" alt="Joyful Moments">
+                <div class="gallery-caption">Joyful Moments</div>
+            </div>
+
+            <div class="gallery-item reveal" style="transition-delay: 0.4s;">
+                <img src="4.jpeg" alt="Cherished Times">
+                <div class="gallery-caption">Cherished Times</div>
+            </div>
+
+            <div class="gallery-item reveal" style="transition-delay: 0.5s;">
+                <img src="5.jpeg" alt="Always Elegant">
+                <div class="gallery-caption">Always Elegant</div>
+            </div>
+        </div>
+    </main>
+
+
+    <script src="animations.js"></script>
+</body>
+</html>

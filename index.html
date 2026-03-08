@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Mom!</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        /* Hero Section Styling */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: radial-gradient(circle at center, var(--bg-color) 0%, #fae8e8 100%);
+            overflow: hidden;
+            margin-top: -80px; /* offset nav padding */
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            z-index: 2;
+            animation: fadeInScale 1.5s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent-color), #ff8c00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            text-shadow: 2px 4px 10px rgba(255, 105, 180, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: #666;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-bg-shapes .shape {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255,182,193,0.4), rgba(255,105,180,0.1));
+            filter: blur(40px);
+            z-index: 1;
+        }
+
+        .shape-1 { width: 400px; height: 400px; top: -100px; left: -100px; animation: floatShape 8s ease-in-out infinite; }
+        .shape-2 { width: 500px; height: 500px; bottom: -150px; right: -100px; animation: floatShape 12s ease-in-out infinite reverse; }
+
+        @keyframes fadeInScale {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes floatShape {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3.5rem; }
+            .hero p { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">Mom's Special Day</a>
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="timeline.html">Life Journey</a>
+            <a href="memories.html">Memories</a>
+            <a href="wishes.html">Wishes</a>
+            <a href="message.html">Letter</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-bg-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+            </div>
+            
+            <div class="hero-content">
+                <h1>Happy Birthday, Mom!</h1>
+                <p>To the most amazing woman in the world. Thank you for your endless love, warmth, and beautiful smile.</p>
+                <a href="message.html" class="btn">Read My Letter</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="animations.js"></script>
+</body>
+</html>
