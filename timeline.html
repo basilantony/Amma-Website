@@ -128,6 +128,14 @@
                 border-color: transparent white transparent transparent;
             }
         }
+
+        @media (max-width: 480px) {
+            .timeline::after { left: 21px; }
+            .timeline-item { padding-left: 55px; padding-right: 15px; }
+            .timeline-item::after { left: 1px; width: 30px; height: 30px; font-size: 1rem; top: 20px;}
+            .left::before, .right::before { left: 45px; }
+            .content p { font-size: 0.95rem; }
+        }
     </style>
 </head>
 <body>
